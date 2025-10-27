@@ -12,8 +12,12 @@ class Monad(Generic[A]):
     def of(x: B) -> 'Monad[B]':
         raise NotImplementedError("of method needs to be implemented")
 
-    def flat_map(self, f: Callable[[A], 'Monad[B]']) -> 'Monad[B]':
-        raise NotImplementedError("flat_map method needs to be implemented")
+    def flat_map(self, f: Callable[[A], 'Monad[B]']) ->'Monad[B]':
+        """TODO: Implement this function"""
+        if self.biased:
+            return f(self.value)
+        else:
+            return self
 
     def map(self, func: Callable[[A], B]) -> 'Monad[B]':
         if not hasattr(func, "__call__"):

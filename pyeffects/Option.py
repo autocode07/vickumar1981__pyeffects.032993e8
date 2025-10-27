@@ -80,9 +80,9 @@ class Option(Monad[A]):
 
 
 class Some(Option[A]):
-    def __init__(self, value: A) -> None:
-        self.value = value
-        self.biased = True
+    def __init__(self, value: A) ->None:
+        """TODO: Implement this function"""
+        pass
 
     def __repr__(self) -> str:
         return 'Some(' + str(self.value) + ')'
