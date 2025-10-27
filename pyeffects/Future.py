@@ -17,7 +17,7 @@ A = TypeVar('A')
 B = TypeVar('B')
 
 
-class Future(Monad[A]):
+class Future():
     subscribers: List[Callable[[A], None]]
 
     def __init__(self, func) -> None:
