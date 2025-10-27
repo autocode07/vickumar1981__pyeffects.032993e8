@@ -121,10 +121,6 @@ class Future(Monad[A]):
         self.value = value  # type: ignore
         self.semaphore.acquire()
         self.cache = Some(value)  # type: ignore
-        while len(self.subscribers) > 0:
-            sub = self.subscribers.pop(0)
-            t = threading.Thread(target=sub, args=[value])
-            t.start()
         self.semaphore.release()
 
     def is_done(self) -> bool:
