@@ -109,13 +109,33 @@ class Future(Monad[A]):
         )
 
     @staticmethod
+    @staticmethod
     def traverse(arr):
-        return reduce(
-            lambda acc, elem: acc.flat_map(
-                lambda values: elem.map(
-                    lambda value: values + [value]
-                )
-            ), arr, Future.of([]))
+        """TODO: Implement this function"""
+        if not arr:
+            return Future.of([])
+    
+        def executor(callback):
+            results = [None] * len(arr)
+            completed_count = [0]  # Use list to make it mutable in nested function
+            lock = threading.Lock()
+        
+            def handle_completion(index, result):
+                with lock:
+                    if result.is_failure():
+                        callback(result)
+                        return
+                
+                    results[index] = result.value
+                    completed_count[0] += 1
+                
+                    if completed_count[0] == len(arr):
+                        callback(Success(results))
+        
+            for i, future in enumerate(arr):
+                future.on_complete(lambda result, idx=i: handle_completion(idx, result))
+    
+        return Future(executor)
 
     def _callback(self, value: Try[A]) -> None:
         self.value = value  # type: ignore
