@@ -131,19 +131,6 @@ class Try(Monad[A]):
         """
         return self.biased
 
-    def is_failure(self) -> bool:
-        """Return is failure for :class:`Try <Try>`.
-
-        :rtype: pyEffects.Try
-
-        Usage::
-
-          >>> from pyeffects.Try import *
-          >>> Failure(RuntimeError()).is_failure()
-          True
-        """
-        return not self.is_success()
-
 
 class Failure(Try[A]):
     def __init__(self, value: Exception) -> None:
