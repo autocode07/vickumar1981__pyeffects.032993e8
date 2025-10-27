@@ -84,10 +84,6 @@ class Future(Monad[A]):
         if self.is_success():
             return self.value.get()  # type: ignore
 
-    def error(self) -> Exception:  # type: ignore
-        if self.is_failure():
-            return self.value.error()  # type: ignore
-
     def flat_map(self, func: Callable[[A], 'Monad[B]']) -> 'Monad[B]':
         """Flatmaps a function for :class:`Future <Future>`.
 
@@ -225,6 +221,3 @@ class Future(Monad[A]):
         else:
             self.subscribers.append(subscriber)
             self.semaphore.release()
-
-    def __repr__(self) -> str:
-        return 'Future(' + str(self.value) + ')'
